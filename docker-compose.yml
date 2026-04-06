@@ -1,0 +1,25 @@
+services:
+  ch_db:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse-server
+    environment:
+      # 비밀번호가 없더라도 최소한 유저는 명시해야 네트워크 접근이 허용됩니다.
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=123
+    ports:
+      - "8123:8123" # HTTP (SQLAlchemy용)
+      - "9000:9000" # Native (클라이언트용)
+    ulimits: # ClickHouse는 대량의 데이터를 처리하기 위해 한 번에 아주 많은 파일을 연다. 파일을 많이 열 수 있게 허용해달라는 것
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+      - ch_data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "localhost:8123/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ch_data:

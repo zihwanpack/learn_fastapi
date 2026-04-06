@@ -1,0 +1,23 @@
+{
+  "lsp": {
+    "basedpyright": {
+      "binary": {
+        "path": "basedpyright",
+        "arguments": [],
+      },
+      "settings": {
+        "basedpyright": {
+          "analysis": {
+            "autoSearchPaths": true,
+            "useLibraryCodeForTypes": true,
+            "diagnosticMode": "openFilesOnly",
+            "typeCheckingMode": "basic", // 너무 빡빡하면 "off"로 바꿔도 됩니다.
+          },
+          "python": {
+            "pythonPath": ".venv/bin/python", // 여기가 핵심!
+          },
+        },
+      },
+    },
+  },
+}
